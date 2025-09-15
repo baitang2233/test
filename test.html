@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML标题换行问题解析</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #4a00e0;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .problem, .solutions {
+            background: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #4a00e0;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a00e0;
+        }
+        
+        h3 {
+            color: #6a11cb;
+            margin: 15px 0 10px;
+        }
+        
+        .code-container {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: 'Consolas', monospace;
+        }
+        
+        .demo {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .demo h1 {
+            font-size: 1.8rem;
+            color: #4a00e0;
+        }
+        
+        .solution-list {
+            list-style-type: none;
+        }
+        
+        .solution-list li {
+            margin-bottom: 25px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+        }
+        
+        .note {
+            background: #fff9e6;
+            border-left: 4px solid #ffcc00;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f1f1f1;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>HTML标题换行问题解析</h1>
+            <p class="subtitle">为什么我的H1标题没有正确换行？</p>
+        </header>
+        
+        <div class="content">
+            <div class="problem">
+                <h2>问题分析</h2>
+                <p>在HTML中，浏览器会忽略代码中的换行和多个连续空格，只将其渲染为一个空格。这就是为什么您的H1标题没有按照代码中的换行显示。</p>
+                
+                <h3>您的代码：</h3>
+                <div class="code-container">
+                    &lt;h1&gt;<br>
+                   <br>
+                   这是一个大标题&lt;/h1&gt;
+                </div>
+                
+                <h3>实际效果：</h3>
+                <div class="demo">
+                    <h1>这是一个大标题</h1>
+                </div>
+                
+                <div class="note">
+                    <p>📝 注意：浏览器将代码中的换行和空格合并为一个空格，所以标题显示为单行。</p>
+                </div>
+            </div>
+            
+            <div class="solutions">
+                <h2>解决方案</h2>
+                <p>如果您希望标题内容换行，可以使用以下方法：</p>
+                
+                <ul class="solution-list">
+                    <li>
+                        <h3>1. 使用&lt;br&gt;标签</h3>
+                        <p>在需要换行的地方插入&lt;br&gt;标签：</p>
+                        <div class="code-container">
+                            &lt;h1&gt;这是一个&lt;br&gt;大标题&lt;/h1&gt;
+                        </div>
+                        <div class="demo">
+                            <h1>这是一个<br>大标题</h1>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <h3>2. 使用CSS样式控制</h3>
+                        <p>使用CSS的white-space属性或者块级元素：</p>
+                        <div class="code-container">
+                            &lt;h1 style="white-space: pre-line"&gt;这是一个
+                            大标题&lt;/h1&gt;
+                        </div>
+                        <div class="demo">
+                            <h1 style="white-space: pre-line">这是一个
+                            大标题</h1>
+                        </div>
+                    </li>
+                    
+                    <li>
+                        <h3>3. 使用多个元素</h3>
+                        <p>将标题内容拆分为多个元素并设置为块级显示：</p>
+                        <div class="code-container">
+                            &lt;h1&gt;&lt;span&gt;这是一个&lt;/span&gt;&lt;span&gt;大标题&lt;/span&gt;&lt;/h1&gt;
+                            <br><br>
+                            h1 span {<br>
+                            &nbsp;&nbsp;&nbsp;&nbsp;display: block;<br>
+                            }
+                        </div>
+                        <div class="demo">
+                            <h1><span>这是一个</span><span>大标题</span></h1>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 HTML基础教程 | 理解HTML空白处理机制</p>
+        </footer>
+    </div>
+</body>
+</html>
